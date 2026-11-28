@@ -121,11 +121,13 @@ function MinimalShirtCard({
         {/* Floating RGBA Transparent Garment over pure Liquid Glass + Top-Left Badge */}
         <div
           className={`relative flex w-full items-center justify-center overflow-hidden bg-transparent ${
-            isWide ? "aspect-[4/4.6]" : "aspect-[4/4.4]"
+            isWide
+              ? "aspect-[4/4.4] sm:aspect-[4/4.6]"
+              : "aspect-[4/4.4] sm:aspect-[3/4]"
           }`}
         >
           {visualMode === "camisa" ? (
-            <div className="relative h-full w-full overflow-hidden p-3 sm:p-4">
+            <div className="relative h-full w-full overflow-hidden px-2.5 pt-7 pb-1 sm:p-4">
               <div
                 className={`relative h-full w-full ${
                   isMotionPaused
@@ -471,49 +473,52 @@ export function CatalogSection() {
           )}
         </div>
 
-        {/* MOBILE (< md) Row 2: [Filtros (N)] + [Destacados ▾] + [🧵/👕] */}
+        {/* MOBILE (< md) Row 2: [Filtros (50%) | Destacados ▾ (50%)] + [🧵/👕] */}
         <div className="mt-3 flex items-center gap-2 md:hidden">
-          <button
-            id="catalog-filters-trigger-mobile"
-            type="button"
-            aria-expanded={filtersOpen}
-            aria-controls="catalog-filters-sheet"
-            onClick={() => setFiltersOpen((prev) => !prev)}
-            className={`liquid-glass cursor-pointer inline-flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3.5 text-xs font-semibold transition-colors ${
-              activeFilterCount > 0 || filtersOpen
-                ? "border-[#16233B]/45 text-[#16233B] dark:border-white/45 dark:text-white"
-                : "text-[#111113] dark:text-[#F8FAFC]"
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              {activeFilterCount > 0
-                ? `Filtros (${activeFilterCount})`
-                : "Filtros"}
-            </span>
-          </button>
-
-          <div className="liquid-glass relative flex min-h-[44px] min-w-0 flex-1 items-center rounded-full">
-            <select
-              aria-label="Ordenar colección"
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-              className="h-full w-full cursor-pointer appearance-none bg-transparent pr-7 pl-3.5 text-xs font-medium text-[#111113] focus:outline-none dark:text-[#F8FAFC]"
+          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
+            <button
+              id="catalog-filters-trigger-mobile"
+              type="button"
+              aria-expanded={filtersOpen}
+              aria-controls="catalog-filters-sheet"
+              onClick={() => setFiltersOpen((prev) => !prev)}
+              className={`liquid-glass cursor-pointer inline-flex min-h-[44px] w-full min-w-0 items-center justify-center gap-2 rounded-full px-3.5 text-xs font-semibold transition-colors ${
+                activeFilterCount > 0 || filtersOpen
+                  ? "border-[#16233B]/45 text-[#16233B] dark:border-white/45 dark:text-white"
+                  : "text-[#111113] dark:text-[#F8FAFC]"
+              }`}
             >
-              {SORT_OPTIONS.map((opt) => (
-                <option
-                  key={opt.id}
-                  value={opt.id}
-                  className="bg-[#F7F6F3] text-[#111113] dark:bg-[#14161D] dark:text-white"
-                >
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-muted"
-              aria-hidden="true"
-            />
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">
+                {activeFilterCount > 0
+                  ? `Filtros (${activeFilterCount})`
+                  : "Filtros"}
+              </span>
+            </button>
+
+            <div className="liquid-glass relative flex min-h-[44px] w-full min-w-0 items-center rounded-full">
+              <select
+                id="catalog-sort-select-mobile"
+                aria-label="Ordenar colección"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+                className="h-full w-full cursor-pointer appearance-none bg-transparent pr-7 pl-3.5 text-xs font-medium text-[#111113] focus:outline-none dark:text-[#F8FAFC]"
+              >
+                {SORT_OPTIONS.map((opt) => (
+                  <option
+                    key={opt.id}
+                    value={opt.id}
+                    className="bg-[#F7F6F3] text-[#111113] dark:bg-[#14161D] dark:text-white"
+                  >
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-muted"
+                aria-hidden="true"
+              />
+            </div>
           </div>
 
           <button

@@ -116,7 +116,7 @@ function ShirtStudioFallback({
             : { duration: 5.4, repeat: Infinity, ease: "easeInOut" },
         }}
         style={{ transformStyle: "preserve-3d" }}
-        className="liquid-glass group cursor-pointer relative aspect-[3/4] h-[clamp(340px,47svh,430px)] overflow-hidden rounded-3xl shadow-[0_22px_54px_rgba(22,35,59,0.12)] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16233B]/50 sm:h-[clamp(370px,49svh,450px)] lg:h-[66vh] lg:min-h-[560px] lg:max-h-[660px] dark:shadow-[0_26px_64px_rgba(0,0,0,0.62)] dark:focus-visible:ring-white/50"
+        className="liquid-glass group cursor-pointer relative my-auto aspect-[3/4] h-[clamp(320px,44svh,410px)] overflow-hidden rounded-3xl shadow-[0_22px_54px_rgba(22,35,59,0.12)] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16233B]/50 sm:h-[clamp(360px,48svh,440px)] lg:h-[66vh] lg:min-h-[560px] lg:max-h-[660px] dark:shadow-[0_26px_64px_rgba(0,0,0,0.62)] dark:focus-visible:ring-white/50"
       >
         {/* Top crystalline Liquid Glass specular highlight */}
         <div

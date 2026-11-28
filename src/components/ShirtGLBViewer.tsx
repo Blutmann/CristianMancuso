@@ -21,8 +21,8 @@ import {
 } from "@/data/catalog";
 
 const MODEL_PATH = "/models/shirt.glb";
-const DEFAULT_CAMERA_Z = 4.05;
-const MOBILE_CAMERA_Z = 3.65;
+const DEFAULT_CAMERA_Z = 3.65;
+const MOBILE_CAMERA_Z = 3.45;
 const MIN_CAMERA_DIST = 1.4;
 const MAX_CAMERA_DIST = 5.6;
 const ZOOM_STEP = 0.4;
@@ -220,7 +220,7 @@ const FOCUS_PRESETS: Record<
   FocusPreset,
   { label: string; target: [number, number, number]; distance: number }
 > = {
-  completa: { label: "Completa", target: [0, -0.04, 0], distance: DEFAULT_CAMERA_Z },
+  completa: { label: "Completa", target: [0, -0.02, 0], distance: DEFAULT_CAMERA_Z },
   cuello: { label: "Cuello", target: [0, 0.68, 0.05], distance: 1.7 },
   puno: { label: "Puño", target: [0.58, -0.56, 0.08], distance: 1.78 },
 };
@@ -256,7 +256,7 @@ function CameraZoomRig({
       cam.position.set(0, 0, MOBILE_CAMERA_Z);
       desiredDistRef.current = MOBILE_CAMERA_Z;
       if (controlsRef.current) {
-        controlsRef.current.target.set(0, 0, 0);
+        controlsRef.current.target.set(0, -0.02, 0);
         controlsRef.current.update();
       }
       onMobileMount(MOBILE_CAMERA_Z);
@@ -285,7 +285,7 @@ function CameraZoomRig({
         ? MOBILE_CAMERA_Z
         : DEFAULT_CAMERA_Z;
     camera.position.set(0, 0, baseZ);
-    controls.target.set(0, 0, 0);
+    controls.target.set(0, -0.02, 0);
     controls.update();
   }, [resetSignal, camera]);
 
@@ -337,7 +337,7 @@ function CameraZoomRig({
   return (
     <OrbitControls
       ref={controlsRef}
-      target={[0, -0.04, 0]}
+      target={[0, -0.02, 0]}
       enableZoom={false}
       enablePan={true}
       screenSpacePanning={true}
@@ -576,7 +576,7 @@ function Clo3DShirtModel({
   });
 
   return (
-    <group ref={groupRef} position={[0, 0.01, 0]}>
+    <group ref={groupRef} position={[0, 0, 0]}>
       <group scale={normScale}>
         <Center>
           <primitive object={clonedScene} />
@@ -678,9 +678,9 @@ export default function ShirtGLBViewer({
 
   return (
     <div className="relative flex h-full w-full flex-col">
-      {/* 3D Canvas Stage (enlarged mobile height fills the 360px stage while keeping CONFIRMAR TELA visible) */}
+      {/* 3D Canvas Stage (full height so curved hem & contact shadow never clip on mobile) */}
       <div
-        className={`relative h-[315px] w-full sm:h-[355px] lg:h-auto lg:min-h-0 lg:flex-1 ${
+        className={`relative h-full w-full pb-7 lg:h-auto lg:min-h-0 lg:flex-1 lg:pb-0 ${
           interactionMode === "pan"
             ? "cursor-move"
             : "cursor-grab active:cursor-grabbing"
