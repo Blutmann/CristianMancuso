@@ -108,13 +108,17 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
 
       {/* 2-Column Clean PDP Layout */}
       <div className="mt-2.5 grid grid-cols-1 items-start gap-3 sm:mt-4 sm:gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-10">
-        {/* LEFT COLUMN: Side-by-Side Vertical 4-Thumbnail Strip (Mobile & Desktop) + Vertical 3:4 Main Photo Stage */}
-        <div className="flex flex-row items-stretch justify-center gap-2.5 lg:col-span-6 lg:items-start lg:justify-start lg:gap-3.5">
-          {/* Vertical 4-Thumbnail Strip on the Left (Mobile w-14 -> Desktop w-24/w-28) */}
+        {/* LEFT COLUMN: Edge-to-Edge Vertical 4-Thumbnail Strip + Matching-Height Main Photo Stage */}
+        <div
+          id="pdp-gallery-row"
+          className="flex w-full items-stretch gap-2.5 sm:gap-3 lg:col-span-6 lg:items-start lg:justify-start lg:gap-3.5"
+        >
+          {/* Vertical 4-Thumbnail Strip on the Left (Mobile w-16 aspect-square -> Desktop w-24/w-28 h-[520px]) */}
           <div
+            id="pdp-thumbnails-col"
             role="tablist"
             aria-label="Vistas del producto"
-            className="flex w-14 shrink-0 flex-col justify-between gap-2 sm:w-16 lg:h-[520px] lg:w-24 lg:gap-3 xl:w-28"
+            className="flex w-16 shrink-0 flex-col justify-between gap-2 lg:h-[520px] lg:w-24 lg:gap-3 xl:w-28"
           >
             {/* Thumbnail 1: Vista Prenda */}
             <button
@@ -124,7 +128,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Vista Prenda"
               title="Vista Prenda"
               onClick={() => setViewMode("prenda")}
-              className={`liquid-glass cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
+              className={`liquid-glass cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "prenda"
                   ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
                   : "opacity-75 hover:opacity-100"
@@ -146,7 +150,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Detalle Cuello y Botones"
               title="Detalle Cuello / Botones"
               onClick={() => setViewMode("cuello")}
-              className={`liquid-glass cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
+              className={`liquid-glass cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "cuello"
                   ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
                   : "opacity-75 hover:opacity-100"
@@ -169,7 +173,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               title="Muestra de Tela"
               onClick={() => setViewMode("tejido")}
               style={{ backgroundColor: shirt.baseHex }}
-              className={`cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
+              className={`cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "tejido"
                   ? "border-2 border-[#16233B] opacity-100 shadow-md dark:border-white"
                   : "border border-black/10 opacity-75 hover:opacity-100 dark:border-white/15"
@@ -191,7 +195,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Detalle Puño y Confección"
               title="Detalle Puño / Confección"
               onClick={() => setViewMode("puno")}
-              className={`liquid-glass cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
+              className={`liquid-glass cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "puno"
                   ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
                   : "opacity-75 hover:opacity-100"
@@ -206,8 +210,11 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
             </button>
           </div>
 
-          {/* Main Photo Stage — Vertical 3:4 Pure Liquid Glass Card with Floating Transparent RGBA Shirt */}
-          <div className="liquid-glass relative flex aspect-[3/4] max-h-[296px] w-full max-w-[222px] flex-1 items-center justify-center overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(22,35,59,0.10)] sm:max-h-[333px] sm:max-w-[250px] lg:aspect-[4/4.6] lg:h-[520px] lg:max-h-[540px] lg:w-auto lg:max-w-none lg:flex-none dark:shadow-[0_24px_60px_rgba(0,0,0,0.52)]">
+          {/* Main Photo Stage — Edge-to-Edge & Exact Height Match with Left Thumbnail Column */}
+          <div
+            id="pdp-main-card"
+            className="liquid-glass relative flex min-w-0 flex-1 self-stretch items-center justify-center overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(22,35,59,0.10)] lg:aspect-[4/4.6] lg:h-[520px] lg:max-h-[540px] lg:w-auto lg:max-w-none lg:flex-none lg:self-auto dark:shadow-[0_24px_60px_rgba(0,0,0,0.52)]"
+          >
             {/* Top crystalline Liquid Glass specular highlight */}
             <div
               aria-hidden="true"
@@ -222,7 +229,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={isMotionPaused ? undefined : { opacity: 0 }}
                   transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                  className="relative h-full w-full p-2.5 sm:p-4 lg:p-5"
+                  className="absolute inset-0 p-2.5 sm:p-4 lg:p-5"
                 >
                   <picture className="block h-full w-full">
                     <source
@@ -248,7 +255,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={isMotionPaused ? undefined : { opacity: 0 }}
                   transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                  className="relative h-full w-full overflow-hidden p-2.5 sm:p-4"
+                  className="absolute inset-0 overflow-hidden p-2.5 sm:p-4"
                 >
                   <picture className="block h-full w-full">
                     <source
@@ -272,7 +279,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={isMotionPaused ? undefined : { opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="flex h-full w-full items-center justify-center"
+                  className="absolute inset-0 flex items-center justify-center"
                 >
                   <TailorFabricSwatch shirt={shirt} />
                 </motion.div>
@@ -285,7 +292,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={isMotionPaused ? undefined : { opacity: 0 }}
                   transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                  className="relative h-full w-full overflow-hidden p-2.5 sm:p-4"
+                  className="absolute inset-0 overflow-hidden p-2.5 sm:p-4"
                 >
                   <picture className="block h-full w-full">
                     <source
