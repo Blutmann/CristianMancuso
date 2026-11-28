@@ -220,7 +220,7 @@ const FOCUS_PRESETS: Record<
   FocusPreset,
   { label: string; target: [number, number, number]; distance: number }
 > = {
-  completa: { label: "Completa", target: [0, 0, 0], distance: DEFAULT_CAMERA_Z },
+  completa: { label: "Completa", target: [0, -0.02, 0], distance: DEFAULT_CAMERA_Z },
   cuello: { label: "Cuello", target: [0, 0.68, 0.05], distance: 1.7 },
   puno: { label: "Puño", target: [0.58, -0.56, 0.08], distance: 1.78 },
 };
@@ -337,6 +337,7 @@ function CameraZoomRig({
   return (
     <OrbitControls
       ref={controlsRef}
+      target={[0, -0.02, 0]}
       enableZoom={false}
       enablePan={true}
       screenSpacePanning={true}
@@ -575,7 +576,7 @@ function Clo3DShirtModel({
   });
 
   return (
-    <group ref={groupRef} position={[0, -0.02, 0]}>
+    <group ref={groupRef} position={[0, -0.05, 0]}>
       <group scale={normScale}>
         <Center>
           <primitive object={clonedScene} />

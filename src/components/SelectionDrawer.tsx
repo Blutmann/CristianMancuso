@@ -87,7 +87,7 @@ export function SelectionDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="liquid-glass-active flex h-full w-full max-w-md flex-col border-l border-black/10 !bg-[#F7F6F3]/95 text-[#111113] dark:border-white/16 dark:!bg-[#0B0B0E]/95 dark:text-[#F8FAFC]"
+            className="liquid-glass-active flex h-full w-full max-w-md flex-col border-l border-white/80 !bg-white/68 text-[#111113] backdrop-blur-2xl saturate-200 dark:border-white/18 dark:!bg-[#0B0B0E]/72 dark:text-[#F8FAFC]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-black/10 px-6 py-5 dark:border-white/12">

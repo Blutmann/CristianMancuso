@@ -101,7 +101,7 @@ function ShirtStudioFallback({
           isMotionPaused
             ? { y: 0, rotateX: 0, rotateY: 0 }
             : {
-                y: [0, -12, 0],
+                y: [-6, 6, -6],
                 rotateY: tilt.active ? tilt.rotateY : [-2.5, 2.5, -2.5],
                 rotateX: tilt.active ? tilt.rotateX : [1.2, -1.2, 1.2],
               }

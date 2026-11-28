@@ -89,28 +89,6 @@ export function TailorFabricSwatch({
                 "linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.22) 100%)",
             }}
           />
-
-          {/* Sewn-on Tailor Sample Corner Label */}
-          <div
-            className={`pointer-events-none absolute left-3 bottom-3 max-w-[84%] rounded-sm border border-dashed border-[#111113]/30 bg-[#FAF8F4]/92 text-[#111113] shadow-sm backdrop-blur-xs ${
-              compact ? "px-2 py-1" : "left-5 bottom-5 px-3 py-2"
-            }`}
-          >
-            <p
-              className={`font-mono font-semibold uppercase tracking-[0.08em] ${
-                compact ? "text-[9px]" : "text-[10.5px]"
-              }`}
-            >
-              {shirt.refCode}
-            </p>
-            <p
-              className={`truncate text-[#111113]/75 ${
-                compact ? "text-[9.5px]" : "mt-0.5 text-[11px]"
-              }`}
-            >
-              {shirt.composition}
-            </p>
-          </div>
         </div>
       </div>
     </div>

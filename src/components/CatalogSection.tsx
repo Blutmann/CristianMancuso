@@ -616,7 +616,7 @@ export function CatalogSection() {
                         : { opacity: 0, y: 6, scale: 0.98 }
                     }
                     transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                    className="liquid-glass-active absolute top-full right-0 z-40 mt-2.5 hidden w-[440px] rounded-2xl !bg-[#F7F6F3]/95 p-5 text-[#111113] shadow-[0_20px_54px_rgba(17,17,19,0.16)] md:block dark:!bg-[#11131A]/95 dark:text-[#F8FAFC] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                    className="liquid-glass-active absolute top-full right-0 z-40 mt-2.5 hidden w-[440px] rounded-2xl !bg-white/68 p-5 text-[#111113] shadow-[0_20px_54px_rgba(17,17,19,0.16)] backdrop-blur-2xl saturate-200 md:block dark:!bg-[#11131A]/72 dark:text-[#F8FAFC] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
                   >
                     <div className="space-y-4">
                       {/* Tipo de tela — Todas first */}
@@ -797,7 +797,7 @@ export function CatalogSection() {
                         : { opacity: 0, y: 6, scale: 0.98 }
                     }
                     transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                    className="liquid-glass-active absolute top-full right-0 z-40 mt-2.5 w-48 rounded-2xl !bg-[#F7F6F3]/95 p-1.5 text-[#111113] shadow-[0_20px_54px_rgba(17,17,19,0.16)] dark:!bg-[#11131A]/95 dark:text-[#F8FAFC] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                    className="liquid-glass-active absolute top-full right-0 z-40 mt-2.5 w-48 rounded-2xl !bg-white/68 p-1.5 text-[#111113] shadow-[0_20px_54px_rgba(17,17,19,0.16)] backdrop-blur-2xl saturate-200 dark:!bg-[#11131A]/72 dark:text-[#F8FAFC] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
                   >
                     <div className="flex flex-col gap-1">
                       {SORT_OPTIONS.map((opt) => {
@@ -1034,7 +1034,7 @@ export function CatalogSection() {
               animate={{ y: 0, opacity: 1 }}
               exit={isMotionPaused ? undefined : { y: 40, opacity: 0 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="liquid-glass-active max-h-[85svh] w-full overflow-y-auto rounded-t-3xl border-x-0 border-b-0 !bg-[#F7F6F3]/98 p-5 pb-7 text-[#111113] shadow-[0_-18px_48px_rgba(0,0,0,0.22)] dark:!bg-[#0B0B0E]/98 dark:text-[#F8FAFC]"
+              className="liquid-glass-active max-h-[85svh] w-full overflow-y-auto rounded-t-3xl border-x-0 border-b-0 !bg-white/72 p-5 pb-7 text-[#111113] shadow-[0_-18px_48px_rgba(0,0,0,0.22)] backdrop-blur-2xl saturate-200 dark:!bg-[#0B0B0E]/76 dark:text-[#F8FAFC]"
             >
               <div
                 aria-hidden="true"
@@ -1211,7 +1211,7 @@ export function CatalogSection() {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={isMotionPaused ? undefined : { y: 32, opacity: 0, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="liquid-glass-active w-full rounded-t-2xl border-x-0 border-b-0 !bg-[#F7F6F3]/98 p-5 pb-8 text-[#111113] shadow-[0_-18px_48px_rgba(0,0,0,0.22)] sm:max-w-2xl sm:rounded-2xl sm:border sm:p-6 dark:!bg-[#0B0B0E]/98 dark:text-[#F8FAFC]"
+              className="liquid-glass-active w-full rounded-t-2xl border-x-0 border-b-0 !bg-white/72 p-5 pb-8 text-[#111113] shadow-[0_-18px_48px_rgba(0,0,0,0.22)] backdrop-blur-2xl saturate-200 sm:max-w-2xl sm:rounded-2xl sm:border sm:p-6 dark:!bg-[#0B0B0E]/76 dark:text-[#F8FAFC]"
             >
               <div
                 aria-hidden="true"
