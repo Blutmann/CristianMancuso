@@ -4,36 +4,36 @@ export function AmbientStudioBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#F6F4EF] transition-colors duration-500 dark:bg-[#0B0B0E]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FCFCFC] transition-colors duration-500 dark:bg-[#0B0B0E]"
     >
-      {/* LIGHT MODE: Warm Italian tailoring ivory (#F6F4EF) with subtle champagne (#E8DFD1), pure luminous white (#FFFFFF), and soft sand (#DFD5C5) orbs */}
+      {/* LIGHT MODE: Luminous pure white (#FCFCFC) with ultra-subtle champagne/cream radial ambiance */}
       <div className="absolute inset-0 opacity-100 transition-opacity duration-500 dark:opacity-0">
         <div
-          className="animate-orb-slow absolute -top-[12%] -left-[8%] h-[72vh] w-[72vh] rounded-full blur-[78px] md:blur-[104px]"
+          className="animate-orb-slow absolute -top-[12%] -left-[8%] h-[72vh] w-[72vh] rounded-full blur-[86px] md:blur-[112px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(232,223,209,0.92) 0%, rgba(232,223,209,0.52) 48%, transparent 74%)",
+              "radial-gradient(circle, rgba(232,222,206,0.34) 0%, rgba(242,237,228,0.18) 50%, transparent 76%)",
           }}
         />
         <div
-          className="animate-orb-reverse absolute top-[8%] -right-[8%] h-[70vh] w-[70vh] rounded-full blur-[82px] md:blur-[108px]"
+          className="animate-orb-reverse absolute top-[8%] -right-[8%] h-[70vh] w-[70vh] rounded-full blur-[90px] md:blur-[116px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(232,223,209,0.48) 48%, transparent 74%)",
+              "radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(242,237,228,0.28) 50%, transparent 76%)",
           }}
         />
         <div
-          className="animate-orb-drift-third absolute -bottom-[12%] left-[14%] h-[66vh] w-[66vh] rounded-full blur-[80px] md:blur-[104px]"
+          className="animate-orb-drift-third absolute -bottom-[12%] left-[14%] h-[66vh] w-[66vh] rounded-full blur-[88px] md:blur-[112px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(223,213,197,0.88) 0%, rgba(255,255,255,0.84) 52%, transparent 76%)",
+              "radial-gradient(circle, rgba(232,222,206,0.32) 0%, rgba(242,237,228,0.22) 52%, transparent 76%)",
           }}
         />
         <div
-          className="animate-orb-slow absolute top-[32%] left-[10%] h-[42vh] w-[82vw] -rotate-12 rounded-full blur-[84px] md:blur-[108px]"
+          className="animate-orb-slow absolute top-[32%] left-[10%] h-[42vh] w-[82vw] -rotate-12 rounded-full blur-[90px] md:blur-[116px]"
           style={{
             background:
-              "linear-gradient(90deg, rgba(232,223,209,0.62) 0%, rgba(255,255,255,0.92) 48%, rgba(223,213,197,0.68) 100%)",
+              "linear-gradient(90deg, rgba(232,222,206,0.24) 0%, rgba(255,255,255,0.85) 48%, rgba(242,237,228,0.28) 100%)",
           }}
         />
       </div>

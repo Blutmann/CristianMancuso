@@ -21,8 +21,8 @@ import {
 } from "@/data/catalog";
 
 const MODEL_PATH = "/models/shirt.glb";
-const DEFAULT_CAMERA_Z = 3.85;
-const MOBILE_CAMERA_Z = 3.4;
+const DEFAULT_CAMERA_Z = 4.05;
+const MOBILE_CAMERA_Z = 3.65;
 const MIN_CAMERA_DIST = 1.4;
 const MAX_CAMERA_DIST = 5.6;
 const ZOOM_STEP = 0.4;
@@ -220,7 +220,7 @@ const FOCUS_PRESETS: Record<
   FocusPreset,
   { label: string; target: [number, number, number]; distance: number }
 > = {
-  completa: { label: "Completa", target: [0, -0.02, 0], distance: DEFAULT_CAMERA_Z },
+  completa: { label: "Completa", target: [0, -0.04, 0], distance: DEFAULT_CAMERA_Z },
   cuello: { label: "Cuello", target: [0, 0.68, 0.05], distance: 1.7 },
   puno: { label: "Puño", target: [0.58, -0.56, 0.08], distance: 1.78 },
 };
@@ -337,7 +337,7 @@ function CameraZoomRig({
   return (
     <OrbitControls
       ref={controlsRef}
-      target={[0, -0.02, 0]}
+      target={[0, -0.04, 0]}
       enableZoom={false}
       enablePan={true}
       screenSpacePanning={true}
@@ -576,7 +576,7 @@ function Clo3DShirtModel({
   });
 
   return (
-    <group ref={groupRef} position={[0, -0.05, 0]}>
+    <group ref={groupRef} position={[0, 0.01, 0]}>
       <group scale={normScale}>
         <Center>
           <primitive object={clonedScene} />

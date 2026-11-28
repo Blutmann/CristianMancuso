@@ -108,13 +108,13 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
 
       {/* 2-Column Clean PDP Layout */}
       <div className="mt-2.5 grid grid-cols-1 items-start gap-3 sm:mt-4 sm:gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-10">
-        {/* LEFT COLUMN: Desktop Vertical 3-Thumbnail Strip + Main Photo Stage */}
-        <div className="flex flex-col items-center gap-3 lg:col-span-6 lg:flex-row lg:items-start lg:gap-3.5">
-          {/* Desktop (lg+) Vertical 4-Thumbnail Strip on the Left — full height of main card */}
+        {/* LEFT COLUMN: Side-by-Side Vertical 4-Thumbnail Strip (Mobile & Desktop) + Vertical 3:4 Main Photo Stage */}
+        <div className="flex flex-row items-stretch justify-center gap-2.5 lg:col-span-6 lg:items-start lg:justify-start lg:gap-3.5">
+          {/* Vertical 4-Thumbnail Strip on the Left (Mobile w-14 -> Desktop w-24/w-28) */}
           <div
             role="tablist"
             aria-label="Vistas del producto"
-            className="hidden shrink-0 flex-col justify-between gap-3 lg:flex lg:h-[520px]"
+            className="flex w-14 shrink-0 flex-col justify-between gap-2 sm:w-16 lg:h-[520px] lg:w-24 lg:gap-3 xl:w-28"
           >
             {/* Thumbnail 1: Vista Prenda */}
             <button
@@ -124,7 +124,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Vista Prenda"
               title="Vista Prenda"
               onClick={() => setViewMode("prenda")}
-              className={`liquid-glass cursor-pointer relative w-24 flex-1 overflow-hidden rounded-2xl transition-all xl:w-28 ${
+              className={`liquid-glass cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
                 viewMode === "prenda"
                   ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
                   : "opacity-75 hover:opacity-100"
@@ -134,7 +134,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               <img
                 src={shirt.studioImage}
                 alt={`${shirt.name} — Vista prenda`}
-                className="h-full w-full object-contain p-1.5 drop-shadow-[0_6px_10px_rgba(17,17,19,0.2)] dark:drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
+                className="h-full w-full object-contain p-1 drop-shadow-[0_6px_10px_rgba(17,17,19,0.2)] lg:p-1.5 dark:drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
               />
             </button>
 
@@ -146,7 +146,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Detalle Cuello y Botones"
               title="Detalle Cuello / Botones"
               onClick={() => setViewMode("cuello")}
-              className={`liquid-glass cursor-pointer relative w-24 flex-1 overflow-hidden rounded-2xl transition-all xl:w-28 ${
+              className={`liquid-glass cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
                 viewMode === "cuello"
                   ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
                   : "opacity-75 hover:opacity-100"
@@ -156,7 +156,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               <img
                 src={shirt.studioImage}
                 alt={`${shirt.name} — Detalle cuello y botones`}
-                className="h-full w-full origin-top scale-[1.85] object-contain object-top p-1 drop-shadow-[0_6px_10px_rgba(17,17,19,0.2)] dark:drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
+                className="h-full w-full origin-top scale-[1.85] object-contain object-top p-0.5 drop-shadow-[0_6px_10px_rgba(17,17,19,0.2)] lg:p-1 dark:drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
               />
             </button>
 
@@ -169,7 +169,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               title="Muestra de Tela"
               onClick={() => setViewMode("tejido")}
               style={{ backgroundColor: shirt.baseHex }}
-              className={`cursor-pointer relative w-24 flex-1 overflow-hidden rounded-2xl transition-all xl:w-28 ${
+              className={`cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
                 viewMode === "tejido"
                   ? "border-2 border-[#16233B] opacity-100 shadow-md dark:border-white"
                   : "border border-black/10 opacity-75 hover:opacity-100 dark:border-white/15"
@@ -191,7 +191,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Detalle Puño y Confección"
               title="Detalle Puño / Confección"
               onClick={() => setViewMode("puno")}
-              className={`liquid-glass cursor-pointer relative w-24 flex-1 overflow-hidden rounded-2xl transition-all xl:w-28 ${
+              className={`liquid-glass cursor-pointer relative w-full flex-1 overflow-hidden rounded-xl transition-all lg:rounded-2xl ${
                 viewMode === "puno"
                   ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
                   : "opacity-75 hover:opacity-100"
@@ -201,13 +201,13 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               <img
                 src={shirt.studioImage}
                 alt={`${shirt.name} — Detalle puño y confección`}
-                className="h-full w-full origin-bottom-left scale-[1.75] object-contain object-bottom p-1 drop-shadow-[0_6px_10px_rgba(17,17,19,0.2)] dark:drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
+                className="h-full w-full origin-bottom-left scale-[1.75] object-contain object-bottom p-0.5 drop-shadow-[0_6px_10px_rgba(17,17,19,0.2)] lg:p-1 dark:drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
               />
             </button>
           </div>
 
-          {/* Main Photo Stage — Pure Liquid Glass with Floating Transparent RGBA Shirt */}
-          <div className="liquid-glass relative flex h-[30svh] min-h-[200px] max-h-[255px] w-full flex-none items-center justify-center overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(22,35,59,0.10)] lg:aspect-[4/4.6] lg:h-[520px] lg:w-auto lg:min-h-0 lg:max-h-[540px] dark:shadow-[0_24px_60px_rgba(0,0,0,0.52)]">
+          {/* Main Photo Stage — Vertical 3:4 Pure Liquid Glass Card with Floating Transparent RGBA Shirt */}
+          <div className="liquid-glass relative flex aspect-[3/4] max-h-[296px] w-full max-w-[222px] flex-1 items-center justify-center overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(22,35,59,0.10)] sm:max-h-[333px] sm:max-w-[250px] lg:aspect-[4/4.6] lg:h-[520px] lg:max-h-[540px] lg:w-auto lg:max-w-none lg:flex-none dark:shadow-[0_24px_60px_rgba(0,0,0,0.52)]">
             {/* Top crystalline Liquid Glass specular highlight */}
             <div
               aria-hidden="true"
@@ -302,94 +302,6 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
-
-          {/* Mobile (< lg) Compact 4-Thumbnail Row below main photo */}
-          <div
-            role="tablist"
-            aria-label="Vistas del producto (móvil)"
-            className="grid w-full grid-cols-4 gap-2 lg:hidden"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "prenda"}
-              aria-label="Vista Prenda"
-              onClick={() => setViewMode("prenda")}
-              className={`liquid-glass cursor-pointer relative h-12 overflow-hidden rounded-xl transition-all sm:h-14 ${
-                viewMode === "prenda"
-                  ? "!border-2 !border-[#16233B] opacity-100 shadow-sm dark:!border-white"
-                  : "opacity-75 hover:opacity-100"
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={shirt.studioImage}
-                alt={`${shirt.name} — Vista prenda`}
-                className="h-full w-full object-contain p-1"
-              />
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "cuello"}
-              aria-label="Detalle Cuello y Botones"
-              onClick={() => setViewMode("cuello")}
-              className={`liquid-glass cursor-pointer relative h-12 overflow-hidden rounded-xl transition-all sm:h-14 ${
-                viewMode === "cuello"
-                  ? "!border-2 !border-[#16233B] opacity-100 shadow-sm dark:!border-white"
-                  : "opacity-75 hover:opacity-100"
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={shirt.studioImage}
-                alt={`${shirt.name} — Detalle cuello y botones`}
-                className="h-full w-full origin-top scale-[1.85] object-contain object-top p-0.5"
-              />
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "tejido"}
-              aria-label="Muestra de Tela"
-              onClick={() => setViewMode("tejido")}
-              style={{ backgroundColor: shirt.baseHex }}
-              className={`cursor-pointer relative h-12 overflow-hidden rounded-xl transition-all sm:h-14 ${
-                viewMode === "tejido"
-                  ? "border-2 border-[#16233B] opacity-100 shadow-sm dark:border-white"
-                  : "border border-black/10 opacity-75 hover:opacity-100 dark:border-white/15"
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={shirt.studioImage}
-                alt={`${shirt.name} — Muestra de tela`}
-                className="h-full w-full scale-[3.2] object-cover object-center"
-              />
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "puno"}
-              aria-label="Detalle Puño y Confección"
-              onClick={() => setViewMode("puno")}
-              className={`liquid-glass cursor-pointer relative h-12 overflow-hidden rounded-xl transition-all sm:h-14 ${
-                viewMode === "puno"
-                  ? "!border-2 !border-[#16233B] opacity-100 shadow-sm dark:!border-white"
-                  : "opacity-75 hover:opacity-100"
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={shirt.studioImage}
-                alt={`${shirt.name} — Detalle puño y confección`}
-                className="h-full w-full origin-bottom-left scale-[1.75] object-contain object-bottom p-0.5"
-              />
-            </button>
           </div>
         </div>
 
