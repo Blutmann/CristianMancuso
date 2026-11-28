@@ -107,18 +107,18 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
       </nav>
 
       {/* 2-Column Clean PDP Layout */}
-      <div className="mt-2.5 grid grid-cols-1 items-start gap-3 sm:mt-4 sm:gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-2.5 grid grid-cols-1 items-start gap-4 sm:mt-4 sm:gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-10">
         {/* LEFT COLUMN: Edge-to-Edge Vertical 4-Thumbnail Strip + Matching-Height Main Photo Stage */}
         <div
           id="pdp-gallery-row"
           className="flex w-full items-stretch gap-2.5 sm:gap-3 lg:col-span-6 lg:items-start lg:justify-start lg:gap-3.5"
         >
-          {/* Vertical 4-Thumbnail Strip on the Left (Mobile w-16 aspect-square -> Desktop w-24/w-28 h-[520px]) */}
+          {/* Vertical 4-Thumbnail Strip on the Left (Mobile w-[72px] aspect-[4/4.5] -> Desktop w-24/w-28 h-[520px]) */}
           <div
             id="pdp-thumbnails-col"
             role="tablist"
             aria-label="Vistas del producto"
-            className="flex w-16 shrink-0 flex-col justify-between gap-2 lg:h-[520px] lg:w-24 lg:gap-3 xl:w-28"
+            className="flex w-[72px] shrink-0 flex-col justify-between gap-2 sm:w-20 lg:h-[520px] lg:w-24 lg:gap-3 xl:w-28"
           >
             {/* Thumbnail 1: Vista Prenda */}
             <button
@@ -128,10 +128,10 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Vista Prenda"
               title="Vista Prenda"
               onClick={() => setViewMode("prenda")}
-              className={`liquid-glass cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
+              className={`liquid-glass cursor-pointer relative aspect-[4/4.5] w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "prenda"
-                  ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
-                  : "opacity-75 hover:opacity-100"
+                  ? "!border-2 !border-[#16233B] shadow-md dark:!border-white"
+                  : "hover:border-black/25 dark:hover:border-white/35"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -150,10 +150,10 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Detalle Cuello y Botones"
               title="Detalle Cuello / Botones"
               onClick={() => setViewMode("cuello")}
-              className={`liquid-glass cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
+              className={`liquid-glass cursor-pointer relative aspect-[4/4.5] w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "cuello"
-                  ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
-                  : "opacity-75 hover:opacity-100"
+                  ? "!border-2 !border-[#16233B] shadow-md dark:!border-white"
+                  : "hover:border-black/25 dark:hover:border-white/35"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,10 +173,10 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               title="Muestra de Tela"
               onClick={() => setViewMode("tejido")}
               style={{ backgroundColor: shirt.baseHex }}
-              className={`cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
+              className={`cursor-pointer relative aspect-[4/4.5] w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "tejido"
-                  ? "border-2 border-[#16233B] opacity-100 shadow-md dark:border-white"
-                  : "border border-black/10 opacity-75 hover:opacity-100 dark:border-white/15"
+                  ? "border-2 border-[#16233B] shadow-md dark:border-white"
+                  : "border border-black/10 hover:border-black/25 dark:border-white/15 dark:hover:border-white/35"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -195,10 +195,10 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               aria-label="Detalle Puño y Confección"
               title="Detalle Puño / Confección"
               onClick={() => setViewMode("puno")}
-              className={`liquid-glass cursor-pointer relative aspect-square w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
+              className={`liquid-glass cursor-pointer relative aspect-[4/4.5] w-full overflow-hidden rounded-xl transition-all lg:aspect-auto lg:flex-1 lg:rounded-2xl ${
                 viewMode === "puno"
-                  ? "!border-2 !border-[#16233B] opacity-100 shadow-md dark:!border-white"
-                  : "opacity-75 hover:opacity-100"
+                  ? "!border-2 !border-[#16233B] shadow-md dark:!border-white"
+                  : "hover:border-black/25 dark:hover:border-white/35"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -327,7 +327,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
           </h1>
 
           {/* Price + 3 Installments */}
-          <div className="mt-1.5 flex items-baseline gap-3 lg:mt-4">
+          <div className="mt-2 flex items-baseline gap-3 lg:mt-4">
             <span className="font-sans text-xl font-semibold text-[#111113] tabular-nums sm:text-2xl dark:text-white">
               {formatArsClean(shirt.priceArs)}
             </span>
@@ -337,7 +337,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-[11px] font-medium text-[#16233B] sm:text-xs lg:mt-1 dark:text-gold">
+          <p className="mt-1 text-[11px] font-medium text-[#16233B] sm:text-xs dark:text-gold">
             3 cuotas sin interés de {formatArsClean(installmentArs)}
           </p>
 
@@ -347,7 +347,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
           </p>
 
           {/* Commercial Size Selector — 1 Single Row (Border + Glass Tint Active State) */}
-          <div className="mt-2.5 lg:mt-7">
+          <div className="mt-3.5 lg:mt-7">
             <div className="flex items-center justify-between">
               <span className="ds-caption font-semibold text-[#111113] uppercase dark:text-white">
                 Talle comercial
@@ -361,7 +361,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
               </Link>
             </div>
 
-            <div className="mt-1.5 grid grid-cols-5 gap-2 lg:mt-2.5">
+            <div className="mt-2 grid grid-cols-5 gap-2 lg:mt-2.5">
               {sizes.map((size) => {
                 const active = selectedSize === size;
                 return (
@@ -387,7 +387,7 @@ export function ProductDetailClient({ shirt }: { shirt: CatalogShirt }) {
           </div>
 
           {/* Primary CTA: Exclusive Solid Protagonist (#16233B / dark:bg-white) */}
-          <div className="mt-3 space-y-2 lg:mt-7 lg:space-y-3">
+          <div className="mt-3.5 space-y-2.5 lg:mt-7 lg:space-y-3">
             <motion.button
               id="pdp-add-to-cart"
               type="button"

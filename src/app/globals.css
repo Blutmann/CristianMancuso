@@ -4,8 +4,8 @@
 
 :root {
   /* Design System v2.0 — Light Mode (Default) */
-  --bg-canvas: #FFFFFF;
-  --bg-page: #FFFFFF;
+  --bg-canvas: #F2F4F7;
+  --bg-page: #F2F4F7;
   --surface-elevated: #FFFFFF;
   --glass-surface: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(17, 17, 19, 0.10);
@@ -310,21 +310,21 @@ html.dark ::selection {
   color: #FFFFFF;
 }
 
-/* Dual Liquid Glass Specular Surfaces — Real Refractive Liquid Glass v6.2 */
+/* Dual Liquid Glass Specular Surfaces — Real Refractive Liquid Glass v6.4 */
 .liquid-glass {
   background: linear-gradient(
-    128deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.45) 48%,
-    rgba(255, 255, 255, 0.60) 100%
+    132deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(212, 220, 234, 0.34) 46%,
+    rgba(255, 255, 255, 0.68) 100%
   );
-  backdrop-filter: blur(28px) saturate(210%);
-  -webkit-backdrop-filter: blur(28px) saturate(210%);
-  border: 1px solid rgba(17, 17, 19, 0.07);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    0 12px 34px rgba(17, 17, 19, 0.06),
-    inset 0 1.5px 0 #FFFFFF,
-    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+    0 16px 40px -8px rgba(17, 24, 39, 0.10),
+    0 0 0 1px rgba(17, 17, 19, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
 }
 
 .liquid-glass-active {

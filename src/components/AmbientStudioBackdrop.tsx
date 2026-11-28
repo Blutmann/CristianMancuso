@@ -4,9 +4,9 @@ export function AmbientStudioBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FFFFFF] transition-colors duration-500 dark:bg-[#0B0B0E]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#F2F4F7] transition-colors duration-500 dark:bg-[#0B0B0E]"
     >
-      {/* LIGHT MODE: Pure #FFFFFF behind Navbar (y = 0) with soft champagne/cream orbs in middle/lower third & diagonal refraction ribbon */}
+      {/* LIGHT MODE: Clean pearl-white (#F2F4F7) with soft champagne/cream orbs in middle/lower third & diagonal refraction ribbon */}
       <div className="absolute inset-0 opacity-100 transition-opacity duration-500 dark:opacity-0">
         <div
           className="animate-orb-slow absolute top-[32%] -left-[8%] h-[62vh] w-[62vh] rounded-full blur-[86px] md:blur-[112px]"
